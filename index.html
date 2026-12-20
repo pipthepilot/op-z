@@ -1,0 +1,931 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OP–Z song guide: progressive tech house</title>
+<meta name="claude:search" content="An unofficial step-by-step workbook for writing a complete progressive house track with tech house drums on the Teenage Engineering OP-Z, from first kick drum to mixing, mastering and recording. Laid out like a hardware user guide with numbered chapters, button diagrams, step-sequencer grids and keyboard maps, and tick boxes to track progress. Detail starts high and tapers off as you learn.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@200;300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:light-dark(#cfcfcf,#1c1d1f);--panel:light-dark(#d8d8d8,#26282b);--ink:light-dark(#3b3e42,#d2d2d2);--soft:light-dark(#6b6f74,#9a9da1);--line:light-dark(#9fa2a6,#4a4d52);--key:light-dark(#4a4d52,#d2d2d2);--keyink:light-dark(#f2f2f2,#1c1d1f);--red:#e2483d;--green:#2fb46e;--blue:#2f8fe0;--yellow:#f2b51b;--hl:light-dark(#f2b51b,#f2b51b)}
+:root,:root[data-theme=light],:root[data-theme=dark]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:300 16.5px/1.55 "Inter Tight","Helvetica Neue",Helvetica,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:300;line-height:1.08;margin:0}
+pre,.scroll{overflow-x:auto}
+@media(max-width:600px){.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0!important;padding:3px 0!important;padding-inline-start:8em!important;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--soft);font-size:12.5px}.stack td:empty{display:none}}
+a{color:inherit}
+html{scroll-padding-top:20px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<style>
+.top{padding:28px 0 8px;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) minmax(0,1fr) auto;gap:18px;align-items:start}
+.top h1{font-size:clamp(34px,6vw,52px)}
+.top .sub{font-size:15px;color:var(--soft);line-height:1.3}
+.top .ver{font-size:12px;color:var(--soft)}
+.unoff{font-size:13px;color:var(--soft);border-top:1px solid var(--line);padding:10px 0 0;margin-top:14px}
+@media(max-width:700px){.top{grid-template-columns:1fr 1fr}}
+</style>
+<header class="wrap">
+  <div class="top">
+    <h1>OP–Z</h1>
+    <div class="sub">portable<br>synthesizer</div>
+    <div class="sub">song guide:<br>progressive tech house</div>
+    <div class="ver">v.1.0</div>
+  </div>
+  <p class="unoff">an unofficial workbook, written to sit alongside the official teenage engineering OP–Z user guide (os v.1.2.45). it is not made or endorsed by teenage engineering. button names and combinations below were checked against the official guide.</p>
+</header>
+
+<style>
+.hero{margin:22px 0 8px;background:var(--panel);border:1px solid var(--line);padding:22px 20px 18px}
+.dev{display:grid;grid-template-columns:repeat(16,minmax(0,1fr));gap:4px}
+.dev span{aspect-ratio:1;border-radius:50%;background:var(--key);opacity:.9;display:grid;place-items:center;font-size:clamp(7px,1.2vw,11px);color:var(--keyink)}
+.dev span.on{background:var(--red);color:#fff}
+.flow{display:flex;flex-wrap:wrap;gap:4px;margin-top:16px}
+.flow div{flex:1 1 52px;padding:8px 6px;font-size:12px;line-height:1.2;text-align:center;color:#fff;border-radius:2px}
+.flow small{display:block;opacity:.85;font-size:11px}
+.cap{font-size:13px;color:var(--soft);margin-top:10px}
+.intro{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin:22px 0 10px;font-size:17px}
+@media(max-width:700px){.intro{grid-template-columns:1fr}}
+</style>
+<section class="wrap">
+  <div class="hero" aria-label="the finished song, pattern by pattern">
+    <div class="dev" id="heroSteps"></div>
+    <div class="flow" id="heroFlow"></div>
+    <p class="cap">the finished song: 28 links in a pattern chain, each 4 bars long. 112 bars at 124 bpm, about 3 minutes 37 seconds.</p>
+  </div>
+  <div class="intro">
+    <p>this guide takes you from an empty project to a finished, recorded track: a progressive house tune (long, emotional chord changes, slow builds, a big breakdown) sitting on tech house drums (four-to-the-floor kick, shuffled hats, syncopated percussion, a rolling offbeat bass).</p>
+    <p>early chapters spell out every button press. as you go, the instructions get shorter, because by then you will know the moves. if you get lost later on, the official guide's chapter numbers are given in brackets, e.g. (official 5.4).</p>
+  </div>
+</section>
+
+<style>
+.menu{margin-top:26px;margin-bottom:6px}
+.menu h2{font-size:clamp(28px,4vw,38px);margin-bottom:6px}
+.menu .note{font-size:14px;color:var(--soft);margin:0 0 14px}
+.toc{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:0 22px;border-top:1px solid var(--line)}
+.toc a{display:flex;gap:10px;align-items:baseline;padding:9px 0;border-bottom:1px solid var(--line);text-decoration:none;font-size:15.5px}
+.toc a b{font-weight:300;color:var(--soft);width:1.6em;flex:none}
+.toc a i{font-style:normal;margin-left:auto;font-size:11px;color:var(--soft)}
+.toc a.done{opacity:.55}
+.toc a.done::after{content:"✓";margin-left:6px}
+</style>
+<nav class="wrap menu" id="menu">
+  <h2>contents</h2>
+  <p class="note">tick the box at the end of each chapter when you've done it; ticks are remembered in this browser.</p>
+  <div class="toc" id="toc"></div>
+</nav>
+
+<style>
+.ch{border-top:1px solid var(--line);margin-top:54px;padding-top:26px}
+.chh{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:baseline;justify-content:space-between}
+.ch h2{font-size:clamp(28px,4.4vw,42px)}
+.chh a{font-size:13px}
+.lvl{font-size:12px;color:var(--soft);display:inline-flex;gap:6px;align-items:center;margin-top:8px}
+.lvl i{width:22px;height:6px;border-radius:3px;background:var(--line)}
+.lvl i.f{background:var(--ink)}
+.goal{font-size:17px;margin:14px 0 4px;max-width:720px}
+.ch h3{font-size:22px;margin:30px 0 10px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:4px 28px}
+ol.do{margin:0;padding-left:1.4em}
+ol.do li{margin:0 0 8px;padding-left:4px}
+ol.do li::marker{color:var(--soft)}
+p{margin:0 0 10px}
+.k{display:inline-block;background:var(--key);color:var(--keyink);border-radius:999px;padding:0 9px;font-size:13.5px;line-height:1.6;font-weight:400;white-space:nowrap}
+.k.w{background:transparent;color:var(--ink);border:1px solid var(--ink);line-height:1.45}
+.k.v{border-radius:50%;width:1.6em;padding:0;text-align:center}
+.k.s{background:transparent;color:var(--ink);border:1px dashed var(--ink);line-height:1.45}
+.dl{display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
+.dl::before{content:"";width:.8em;height:.8em;border-radius:50%;background:var(--c);box-shadow:0 0 0 2px var(--key)}
+.g{--c:var(--green)}.b{--c:var(--blue)}.y{--c:var(--yellow)}.r{--c:var(--red)}
+.tip,.warn,.why,.check{font-size:15px;padding:10px 14px;margin:12px 0;border-left:3px solid var(--line);background:var(--panel)}
+.tip b,.warn b,.why b,.check b{font-weight:500}
+.warn{border-left-color:var(--red)}
+.check{border-left-color:var(--green)}
+.why{border-left-color:var(--blue)}
+.done-box{display:flex;gap:10px;align-items:center;margin-top:22px;font-size:15px}
+.done-box input{width:22px;height:22px;accent-color:var(--red)}
+.back{font-size:13px}
+</style>
+
+<style>
+.grid{margin:12px 0 14px;max-width:640px}
+.grid .row{display:grid;grid-template-columns:repeat(16,minmax(0,1fr));gap:3px}
+.grid .c{aspect-ratio:1;border:1px solid var(--line);border-radius:3px;display:grid;place-items:center;font-size:10px;color:var(--soft);position:relative}
+.grid .c:nth-child(4n+1){margin-left:0}
+.grid .c.beat{border-color:var(--ink)}
+.grid .c.on{background:var(--red);border-color:var(--red);color:#fff}
+.grid .c.mk{background:var(--green);border-color:var(--green);color:#fff}
+.grid .c.ln{background:color-mix(in srgb,var(--red) 35%,transparent);border-color:color-mix(in srgb,var(--red) 50%,transparent)}
+.grid .lab{display:flex;justify-content:space-between;font-size:12px;color:var(--soft);margin-top:4px}
+.grid .bars{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:3px;margin-top:3px}
+.grid .bars span{font-size:11px;color:var(--soft);border-top:1px solid var(--line);text-align:center;padding-top:2px}
+.kb{margin:12px 0 14px;max-width:640px;display:grid;gap:4px}
+.kb .row{display:grid;grid-template-columns:repeat(28,minmax(0,1fr));gap:2px}
+.kb .key{grid-column:span 2;aspect-ratio:1/1.05;border-radius:4px;display:grid;place-items:center;text-align:center;font-size:clamp(8px,1.3vw,11px);line-height:1.05}
+.kb .wk{border:1px solid var(--ink)}
+.kb .bk{background:var(--key);color:var(--keyink)}
+.kb .gap{grid-column:span 2}
+.kb .half{grid-column:span 1}
+.kb .key.on{background:var(--hl);color:#222;border-color:var(--hl)}
+.kb .cap2{font-size:12px;color:var(--soft)}
+</style>
+
+<main class="wrap" id="chapters">
+
+<!-- ===================== 0 ===================== -->
+<section class="ch" id="ch0" data-t="before you start" data-l="3">
+<div class="chh"><h2>0. before you start</h2><a class="back" href="#menu">return to menu</a></div>
+<div class="lvl"></div>
+<p class="goal">read this once. it explains how the instructions are written, so every later step is unambiguous.</p>
+
+<h3>0.1 how button presses are written</h3>
+<div class="cols">
+<div>
+<p><span class="k">track</span> a named button: track, project, mixer, tempo, screen, shift, rec, play, stop, – and +.</p>
+<p><span class="k">track</span> + <span class="k s">step 5</span> means: press and <b>hold</b> the first button, then press the second, then let go of both.</p>
+<p><span class="k">track</span> + <span class="k">shift</span> + <span class="k v">4</span> means: hold track, then also hold shift, then press value key 4, then let go of everything.</p>
+</div>
+<div>
+<p><span class="k s">step 5</span> one of the 16 buttons along the top row. counted 1–16 from the left. they are also the track buttons and the pattern buttons.</p>
+<p><span class="k w">W3</span> a white key: the bottom row of the keyboard, counted W1–W14 from the left.</p>
+<p><span class="k v">4</span> a value key: the black keys (upper row of the keyboard), which have the numbers 1–9 and 0 printed by them.</p>
+<p><span class="dl g">green</span> <span class="dl b">blue</span> <span class="dl y">yellow</span> <span class="dl r">red</span> the four colour dials.</p>
+</div>
+</div>
+
+<h3>0.2 the keyboard map</h3>
+<p>the OP–Z keyboard runs from F to E, twice. this map is used for every note and chord in the guide.</p>
+<div class="kb" data-on="" data-cap="the musical keyboard at its normal octave. W = white key, numbers 1–0 = value keys."></div>
+<div class="tip"><b>good news for a beginner:</b> the song is in A minor, and A minor uses only the white keys. any white key you play will be "in key".</div>
+
+<h3>0.3 the track map</h3>
+<p>hold <span class="k">track</span> and press a top-row button to choose which track you are working on. the active track lights white while track is held.</p>
+<div class="grid" data-on="" data-names="kick,snare,perc,sample,bass,lead,arp,chord,fx1,fx2,tape,master,perform,module,lights,motion"></div>
+<p>tracks 1–4 are drums, 5–8 are synths, 9–16 are control tracks. this song uses every track except module, lights and motion.</p>
+
+<h3>0.4 the four parameter pages</h3>
+<p>each track has up to four pages of settings for the colour dials. tap <span class="k">shift</span> (press and let go quickly) to move to the next page; the dial lights change colour to show which page you are on. after you switch track, OP–Z always goes back to page 1. so "page 3" in this guide means: select the track, then tap shift twice.</p>
+<div class="cols">
+<ol class="do">
+<li><b>page 1, sound:</b> <span class="dl g">green</span> + <span class="dl b">blue</span> shape the sound (pitch on drums, engine parameters on synths), <span class="dl y">yellow</span> filter, <span class="dl r">red</span> resonance.</li>
+<li><b>page 2, envelope:</b> <span class="dl g">green</span> attack, <span class="dl b">blue</span> decay, <span class="dl y">yellow</span> sustain, <span class="dl r">red</span> release.</li>
+</ol>
+<ol class="do" start="3">
+<li><b>page 3, lfo</b> (arp settings on the arp track): <span class="dl g">green</span> depth, <span class="dl b">blue</span> rate, <span class="dl y">yellow</span> destination, <span class="dl r">red</span> shape.</li>
+<li><b>page 4, mix:</b> <span class="dl g">green</span> fx1 send, <span class="dl b">blue</span> fx2 send, <span class="dl y">yellow</span> pan, <span class="dl r">red</span> level.</li>
+</ol>
+</div>
+<div class="tip"><b>don't hold shift by accident.</b> holding shift and pressing keys fires punch-in effects, and holding shift while turning a dial makes a temporary change that snaps back when you let go. for page changes, tap it.</div>
+
+<h3>0.5 how the song is built</h3>
+<p>the whole song lives in one project. you build one complete 4-bar loop first, the <b>master pattern</b>, and get it sounding good, mixed and mastered. you then copy it into other patterns and take parts away to make the intro, breakdown and outro. finally you chain the patterns into a song and record it.</p>
+<div class="why"><b>why mix before arranging?</b> on the OP–Z, sound settings (levels, filters, effects) are kept separately in each pattern. if you mix after copying, you'd have to repeat every change in every pattern. mixing first means every copy inherits the finished sound.</div>
+
+<h3>0.6 before you start</h3>
+<ol class="do">
+<li>charge the OP–Z with the usb-c cable. hold <span class="k">screen</span> to see the charge: the more of the 16 top-row lights that are lit, the fuller it is.</li>
+<li>plug in good headphones or speakers. the built-in speaker can't play bass.</li>
+<li>keep the OP–Z flat on a table. tilting it can switch on the microphone.</li>
+<li>optional: the OP–Z app (iOS and Android) shows the names of sounds and settings on screen. this guide doesn't need it.</li>
+</ol>
+<label class="done-box"><input type="checkbox" data-done="ch0"> I've read the conventions</label>
+</section>
+
+<!-- ===================== 1 ===================== -->
+<section class="ch" id="ch1" data-t="set up the project" data-l="3">
+<div class="chh"><h2>1. set up the project</h2><a class="back" href="#menu">return to menu</a></div>
+<div class="lvl"></div>
+<p class="goal">an empty project, pattern 1 selected, tempo 124 bpm, and a pattern that is 4 bars long.</p>
+
+<h3>1.1 power on</h3>
+<ol class="do">
+<li>turn the yellow knob on the left side of the OP–Z clockwise until it clicks. the top-row lights show a rainbow and a start-up sound plays.</li>
+<li>keep turning the knob to set the volume. start low.</li>
+</ol>
+
+<h3>1.2 choose an empty project</h3>
+<p>there are 10 projects, chosen with the value keys 1–9 and 0. on a new OP–Z, project 0 is empty.</p>
+<ol class="do">
+<li>hold <span class="k">project</span> and press <span class="k v">0</span>.</li>
+<li>press <span class="k">play</span>. if you hear nothing, the project is empty. press <span class="k">stop</span>.</li>
+<li>if you hear music, it isn't empty. try a different value key in step 1 until you find a silent project, and use that one throughout this guide.</li>
+</ol>
+<div class="warn"><b>if no project is empty:</b> you can wipe one with <span class="k">project</span> + <span class="k">stop</span> + <span class="k">shift</span> (official 7.9). this erases every pattern in that project for good, so only do it to a project you don't need.</div>
+
+<h3>1.3 select pattern 1</h3>
+<ol class="do">
+<li>hold <span class="k">project</span> and press <span class="k s">step 1</span>. you are now on pattern 1. each project has 16 patterns, picked with the top-row buttons while holding project.</li>
+</ol>
+
+<h3>1.4 set the tempo to 124 bpm</h3>
+<p>124 bpm sits where progressive house and tech house overlap.</p>
+<ol class="do">
+<li>hold <span class="k">tempo</span>.</li>
+<li>while still holding it, press value keys <span class="k v">1</span>, then <span class="k v">2</span>, then <span class="k v">4</span>.</li>
+<li>let go of tempo.</li>
+</ol>
+<div class="tip">you can also hold <span class="k">tempo</span> and turn <span class="dl g">green</span>, or tap any white key in time while holding tempo. tempo is the same for the whole project.</div>
+
+<h3>1.5 make the pattern 4 bars long</h3>
+<p>a pattern lasts as long as its longest track. by default every track is 16 steps: one bar. you'll stretch the <b>master</b> track (track 12) to 4 bars, so that every pattern in the song is 4 bars long, which is the natural phrase length in house music.</p>
+<ol class="do">
+<li>hold <span class="k">track</span> and press <span class="k s">step 12</span>. the master track is now selected.</li>
+<li>hold <span class="k">track</span>, also hold <span class="k">shift</span>, and press value key <span class="k v">4</span>. let go.</li>
+</ol>
+<p>value key 4 multiplies every step by 4, so the 16 steps of the master track now take four bars (official 5.4).</p>
+<div class="check"><b>check:</b> press <span class="k">play</span> while the master track is selected. the moving light on the top row now moves one step per beat, four times slower than normal. press <span class="k">stop</span>.</div>
+
+<h3>1.6 a safety net: snapshots</h3>
+<p>the OP–Z saves everything automatically as you work. on top of that you can store one snapshot of the whole project, and go back to it if you break something.</p>
+<ol class="do">
+<li>to store: <span class="k">project</span> + <span class="k">+</span>. this overwrites the previous snapshot.</li>
+<li>to go back: <span class="k">project</span> + <span class="k">–</span>. this throws away everything since the snapshot.</li>
+</ol>
+<p>this guide reminds you to store a snapshot at the end of each chapter.</p>
+<label class="done-box"><input type="checkbox" data-done="ch1"> project set up, 124 bpm, 4-bar pattern</label>
+</section>
+
+<!-- ===================== 2 ===================== -->
+<section class="ch" id="ch2" data-t="the kick" data-l="3">
+<div class="chh"><h2>2. the kick</h2><a class="back" href="#menu">return to menu</a></div>
+<div class="lvl"></div>
+<p class="goal">a solid four-to-the-floor kick, and the basics of step programming: choosing sounds, placing, removing and previewing steps, and the parameter pages.</p>
+
+<h3>2.1 select the kick track</h3>
+<ol class="do">
+<li>hold <span class="k">track</span> and press <span class="k s">step 1</span>.</li>
+</ol>
+
+<h3>2.2 find a kick sound</h3>
+<p>on a drum track, every key (all 14 white and 10 value keys) plays a different sound from the drum kit.</p>
+<ol class="do">
+<li>press keys one at a time and listen.</li>
+<li>pick a tight, punchy kick with a short tail. tech house kicks are usually short and round rather than long and boomy.</li>
+<li>play your chosen key one last time. the OP–Z remembers the last key you played, and that is what gets placed on steps.</li>
+</ol>
+
+<h3>2.3 place the kick on every beat</h3>
+<p>a bar is 16 steps; each beat is 4 steps. the beats are steps 1, 5, 9 and 13.</p>
+<ol class="do">
+<li>press <span class="k s">step 1</span>, <span class="k s">step 5</span>, <span class="k s">step 9</span> and <span class="k s">step 13</span>. each one lights red.</li>
+</ol>
+<div class="grid" data-on="1,5,9,13" data-cap="kick, one bar (it repeats four times in the 4-bar pattern)"></div>
+<ol class="do" start="2">
+<li>press <span class="k">play</span>. you hear the kick on every beat. press <span class="k">stop</span>.</li>
+</ol>
+
+<h3>2.4 change your mind</h3>
+<ol class="do">
+<li><b>remove a step:</b> press a lit step. it goes out.</li>
+<li><b>change a step's sound:</b> hold a lit step and press a different key.</li>
+<li><b>hear one step:</b> with playback stopped, hold a lit step. it plays.</li>
+<li><b>start again:</b> hold <span class="k">track</span> and <span class="k">stop</span> together and keep holding until all 16 step lights are lit (about 2 seconds). that clears every step on this track. let go early to cancel.</li>
+</ol>
+
+<h3>2.5 shape the kick (pages 1 and 2)</h3>
+<p>press <span class="k">play</span> so the kick loops while you turn the dials.</p>
+<ol class="do">
+<li>page 1 (you're already on it): turn <span class="dl g">green</span> to tune the kick up or down. set it so it thumps, not clicks.</li>
+<li>tap <span class="k">shift</span> once for page 2. turn <span class="dl b">blue</span> (decay) anticlockwise to shorten the tail. a shorter kick leaves room for the bass later.</li>
+<li>press <span class="k">stop</span>.</li>
+</ol>
+<div class="tip">the dials are endless: they never hit a hard stop. the light next to each dial shows its current value by brightness or colour.</div>
+<p>store a snapshot: <span class="k">project</span> + <span class="k">+</span>.</p>
+<label class="done-box"><input type="checkbox" data-done="ch2"> kick placed and shaped</label>
+</section>
+
+<!-- ===================== 3 ===================== -->
+<section class="ch" id="ch3" data-t="clap and hats" data-l="3">
+<div class="chh"><h2>3. clap and hats</h2><a class="back" href="#menu">return to menu</a></div>
+<div class="lvl"></div>
+<p class="goal">a clap on beats 2 and 4, an open hat on every offbeat and closed hats in between: the skeleton of every house groove.</p>
+
+<h3>3.1 the clap (snare track)</h3>
+<ol class="do">
+<li>hold <span class="k">track</span> and press <span class="k s">step 2</span> (snare track).</li>
+<li>play keys until you find a clap, or a short snare if your kit has no clap. play it once more so it's the last played sound.</li>
+<li>press <span class="k s">step 5</span> and <span class="k s">step 13</span>.</li>
+</ol>
+<div class="grid" data-on="5,13" data-cap="clap: beats 2 and 4"></div>
+
+<h3>3.2 the open hat (perc track)</h3>
+<ol class="do">
+<li>hold <span class="k">track</span> and press <span class="k s">step 3</span> (perc track).</li>
+<li>find an <b>open</b> hi-hat (a "tssst" with a short ring). play it once more.</li>
+<li>press <span class="k s">step 3</span>, <span class="k s">step 7</span>, <span class="k s">step 11</span> and <span class="k s">step 15</span>. these are the offbeats, halfway between the kicks.</li>
+</ol>
+
+<h3>3.3 closed hats on the same track</h3>
+<p>one track can use different sounds on different steps.</p>
+<ol class="do">
+<li>still on the perc track, find a <b>closed</b> hi-hat (a short "tick"). play it once more.</li>
+<li>press <span class="k s">step 2</span>, <span class="k s">step 4</span>, <span class="k s">step 6</span>, <span class="k s">step 8</span>, <span class="k s">step 10</span>, <span class="k s">step 12</span>, <span class="k s">step 14</span>, <span class="k s">step 16</span>.</li>
+</ol>
+<div class="grid" data-on="2,3,4,6,7,8,10,11,12,14,15,16" data-cap="perc track: open hat on 3, 7, 11, 15 and closed hat on the even steps"></div>
+<div class="tip">if your perc kit has no hi-hats, try the sample track (step 4) for hats instead, and use the perc track for the percussion in chapter 4.</div>
+
+<h3>3.4 first levels (page 4)</h3>
+<ol class="do">
+<li>press <span class="k">play</span>.</li>
+<li>on the perc track, tap <span class="k">shift</span> three times to reach page 4. turn <span class="dl r">red</span> (level) down until the hats sit behind the kick and clap.</li>
+<li>select the snare track (<span class="k">track</span> + <span class="k s">step 2</span>), tap <span class="k">shift</span> three times, and set its <span class="dl r">red</span> level so the clap is slightly quieter than the kick.</li>
+<li>press <span class="k">stop</span>. store a snapshot.</li>
+</ol>
+<label class="done-box"><input type="checkbox" data-done="ch3"> clap and hats programmed</label>
+</section>
+
+<!-- ===================== 4 ===================== -->
+<section class="ch" id="ch4" data-t="the tech house groove" data-l="3">
+<div class="chh"><h2>4. the tech house groove</h2><a class="back" href="#menu">return to menu</a></div>
+<div class="lvl"></div>
+<p class="goal">turn a stiff beat into a tech house groove with swing, syncopated percussion, micro timing and your first step components.</p>
+
+<h3>4.1 swing</h3>
+<ol class="do">
+<li>press <span class="k">play</span>.</li>
+<li>hold <span class="k">tempo</span> and turn <span class="dl b">blue</span> slowly clockwise, a click at a time (50% means no swing; higher values add more). keep going until the closed hats start to bounce; stop before they sound lopsided.</li>
+<li>let go of tempo.</li>
+</ol>
+<p>swing affects the whole project, and only notes that sit on the step grid (official 9.6).</p>
+
+<h3>4.2 syncopated percussion (sample track)</h3>
+<ol class="do">
+<li>select the sample track: <span class="k">track</span> + <span class="k s">step 4</span>.</li>
+<li>find a short percussion sound: a rim shot, a wood block, a conga or a shaker. play it once more.</li>
+<li>press <span class="k s">step 4</span>, <span class="k s">step 11</span> and <span class="k s">step 14</span>. these land between the beats, which pushes the groove forward.</li>
+<li>on page 4, use <span class="dl y">yellow</span> (pan) to move it a little to one side, and <span class="dl r">red</span> to set its level below the hats.</li>
+</ol>
+<div class="grid" data-on="4,11,14" data-cap="sample track: a starting point. move the hits around until the groove feels good."></div>
+
+<h3>4.3 micro timing: push a hat late</h3>
+<p>each step is divided into 24 ticks. nudging a hit a few ticks late gives a human, laid-back feel.</p>
+<ol class="do">
+<li>select the perc track (<span class="k">track</span> + <span class="k s">step 3</span>).</li>
+<li>hold <span class="k s">step 3</span> (an open hat) and press <span class="k">+</span> twice. a purple light by the step shows it's been moved.</li>
+<li>do the same for <span class="k s">step 11</span>. listen; undo with <span class="k">–</span> if it feels sloppy.</li>
+</ol>
+
+<h3>4.4 your first step component: quieter hats</h3>
+<p>step components change how individual steps behave. there are 14, one on each white key (official 6.4). here you'll use <b>velocity</b> (W4) to make some closed hats quieter.</p>
+<ol class="do">
+<li>still on the perc track, hold <span class="k">shift</span>.</li>
+<li>keep holding shift and press <span class="k s">step 2</span>, <span class="k s">step 6</span>, <span class="k s">step 10</span>, <span class="k s">step 14</span>. they turn green (marked).</li>
+<li>keep holding shift and press <span class="k w">W4</span> (velocity).</li>
+<li>keep holding shift and press value key <span class="k v">3</span>. on the velocity component, value 3 means "two levels quieter" (5 is normal).</li>
+<li>let go of shift.</li>
+</ol>
+<div class="grid" data-mk="2,6,10,14" data-on="3,4,7,8,11,12,15,16" data-cap="green = steps marked for the step component"></div>
+<p>to remove a component later: hold <span class="k">shift</span>, mark the steps, and tap that component's white key quickly. to remove all components on a track: <span class="k">shift</span> + <span class="k">stop</span>.</p>
+
+<h3>4.5 a clap fill every fourth bar</h3>
+<p>the <b>pulse</b> component (W1) makes a step play only once every few passes. you'll use it for an extra clap at the end of each 4-bar phrase.</p>
+<ol class="do">
+<li>select the snare track. play your clap key, then press <span class="k s">step 16</span>.</li>
+<li>hold <span class="k">shift</span>, press <span class="k s">step 16</span> (it turns green), press <span class="k w">W1</span> (pulse), then value key <span class="k v">4</span> (count: 4). let go of shift.</li>
+</ol>
+<div class="check"><b>check:</b> press play and count bars. the extra clap at the very end should only appear once every four bars, just before the loop restarts. if you hear it every bar instead, delete it: hold <span class="k">shift</span> + <span class="k">stop</span> to clear this track's components, then press <span class="k s">step 16</span> to remove the clap. the fill is optional.</div>
+<p>store a snapshot.</p>
+<label class="done-box"><input type="checkbox" data-done="ch4"> the groove swings</label>
+</section>
+
+<!-- ===================== 5 ===================== -->
+<section class="ch" id="ch5" data-t="the bass" data-l="3">
+<div class="chh"><h2>5. the bass</h2><a class="back" href="#menu">return to menu</a></div>
+<div class="lvl"></div>
+<p class="goal">an offbeat bassline that follows a two-bar chord change, A minor to F major, and the basics of synth sound design.</p>
+
+<h3>5.1 select the bass and pick a synth engine</h3>
+<p>synth tracks can load different synth engines (official 24.1). each lit value key holds one engine, and each lit white key is a preset for that engine.</p>
+<ol class="do">
+<li>select the bass track: <span class="k">track</span> + <span class="k s">step 5</span>.</li>
+<li>hold <span class="k">track</span> and press a lit value key. let go and play a few low notes. repeat with the other lit value keys.</li>
+<li>pick an engine that sounds solid and clean in the low notes.</li>
+<li>now try its presets: hold <span class="k">track</span> and press each lit white key, playing notes in between. pick one that is short and round.</li>
+</ol>
+<div class="tip">feeling lucky? <span class="k">track</span> + <span class="k">rec</span> makes a random preset. keep pressing until you get something usable.</div>
+
+<h3>5.2 make the bass track 2 bars long</h3>
+<p>the chords change every bar (A minor, then F), so the bass needs two bars.</p>
+<ol class="do">
+<li>still on the bass track: hold <span class="k">track</span>, also hold <span class="k">shift</span>, press value key <span class="k v">2</span>. let go.</li>
+</ol>
+<p>now each step lasts an eighth note. steps 1–8 are bar 1 and steps 9–16 are bar 2. the even steps are the offbeats.</p>
+
+<h3>5.3 choose the octave</h3>
+<ol class="do">
+<li>press <span class="k w">W3</span> (the note A). if it sounds too high, press <span class="k">–</span> once and try again. if it's too low to hear clearly, press <span class="k">+</span>. the lit value keys show which octave you're on.</li>
+<li>aim for an A that is deep but still clear on your headphones.</li>
+</ol>
+
+<h3>5.4 place the notes</h3>
+<ol class="do">
+<li>press <span class="k w">W3</span> (A). then press <span class="k s">step 2</span>, <span class="k s">step 4</span>, <span class="k s">step 6</span>, <span class="k s">step 8</span>.</li>
+<li>press <span class="k w">W1</span> (F). then press <span class="k s">step 10</span>, <span class="k s">step 12</span>, <span class="k s">step 14</span>, <span class="k s">step 16</span>.</li>
+</ol>
+<div class="grid" data-on="2,4,6,8,10,12,14,16" data-tx="2:A,4:A,6:A,8:A,10:F,12:F,14:F,16:F" data-bars="2" data-cap="bass at ×2: every step is an eighth note. bar 1 plays A, bar 2 plays F."></div>
+<div class="kb" data-on="W1,W3" data-cap="W3 = A (bar 1), W1 = F (bar 2)"></div>
+
+<h3>5.5 short and punchy</h3>
+<ol class="do">
+<li>press <span class="k">play</span>.</li>
+<li>hold <span class="k">track</span> and turn <span class="dl g">green</span> (note length) anticlockwise until the notes are short stabs that stop before the next kick. don't go fully clockwise: that's drone mode.</li>
+<li>page 1: turn <span class="dl y">yellow</span> (filter) down until the bass is warm, not buzzy. a little <span class="dl r">red</span> (resonance) adds a "wow".</li>
+<li>page 2: <span class="dl g">green</span> (attack) fully anticlockwise for a hard start. shorten <span class="dl b">blue</span> (decay) and <span class="dl r">red</span> (release) for a tight sound.</li>
+</ol>
+
+<h3>5.6 optional: a rolling tech house bass</h3>
+<p>the <b>multiply</b> component (W3) repeats a step inside its own length. on an eighth-note track, ×2 turns one note into two sixteenths.</p>
+<ol class="do">
+<li>hold <span class="k">shift</span>, press <span class="k s">step 8</span> and <span class="k s">step 16</span>, press <span class="k w">W3</span> (multiply), press <span class="k v">2</span> (×2). let go.</li>
+</ol>
+<p>listen. if it's too busy, remove it: hold <span class="k">shift</span>, press the same steps, tap <span class="k w">W3</span> quickly.</p>
+
+<h3>5.7 balance with the kick</h3>
+<ol class="do">
+<li>page 4: set the bass <span class="dl r">red</span> level so the kick and bass feel equally loud. the kick should still punch through.</li>
+<li>press <span class="k">stop</span>. store a snapshot.</li>
+</ol>
+<label class="done-box"><input type="checkbox" data-done="ch5"> the bass rolls</label>
+</section>
+
+<!-- ===================== 6 ===================== -->
+<section class="ch" id="ch6" data-t="chords" data-l="2">
+<div class="chh"><h2>6. chords: the progressive bit</h2><a class="back" href="#menu">return to menu</a></div>
+<div class="lvl"></div>
+<p class="goal">a warm pad playing A minor then F, the emotional core of a progressive house track. from here on, things you've already done once are written more briefly.</p>
+
+<h3>6.1 set up the chord track</h3>
+<ol class="do">
+<li>select the chord track: <span class="k">track</span> + <span class="k s">step 8</span>.</li>
+<li>pick an engine (<span class="k">track</span> + lit value key) and a preset (<span class="k">track</span> + lit white key) that sounds soft and pad-like when you hold a chord.</li>
+<li>make the track 2 bars long, like the bass: <span class="k">track</span> + <span class="k">shift</span> + <span class="k v">2</span>.</li>
+</ol>
+
+<h3>6.2 the two chords</h3>
+<div class="cols">
+<div class="kb" data-on="W3,W5,W7" data-cap="A minor: W3 + W5 + W7 (A, C, E)"></div>
+<div class="kb" data-on="W3,W5,W8" data-cap="F major: W3 + W5 + W8 (A, C, F)"></div>
+</div>
+<p>both chords share A and C, so only one finger moves. that smooth move is what makes the change sound emotional rather than jumpy.</p>
+
+<h3>6.3 place the chords</h3>
+<ol class="do">
+<li>press <span class="k w">W3</span>, <span class="k w">W5</span> and <span class="k w">W7</span> together and let go. then press <span class="k s">step 1</span>.</li>
+<li>press <span class="k w">W3</span>, <span class="k w">W5</span> and <span class="k w">W8</span> together and let go. then press <span class="k s">step 9</span>.</li>
+<li>with playback stopped, hold <span class="k s">step 1</span> to preview it. you should hear all three notes.</li>
+</ol>
+<div class="warn"><b>if only one note plays:</b> hold the lit step and, while holding, press all three chord keys together. that replaces the step's notes with the chord.</div>
+
+<h3>6.4 make each chord last a whole bar</h3>
+<p>hold a lit step and press a later step to set how long it lasts.</p>
+<ol class="do">
+<li>hold <span class="k s">step 1</span> and press <span class="k s">step 8</span>.</li>
+<li>hold <span class="k s">step 9</span> and press <span class="k s">step 16</span>.</li>
+</ol>
+<div class="grid" data-on="1,9" data-ln="2,3,4,5,6,7,8,10,11,12,13,14,15,16" data-tx="1:Am,9:F" data-bars="2" data-cap="chord track at ×2: each chord is held for a full bar"></div>
+
+<h3>6.5 make it a pad</h3>
+<ol class="do">
+<li>press <span class="k">play</span>.</li>
+<li>page 2: turn <span class="dl g">green</span> (attack) up so the chord fades in; turn <span class="dl r">red</span> (release) up so it fades out smoothly.</li>
+<li>page 1: lower <span class="dl y">yellow</span> (filter) until the pad sits behind the drums.</li>
+<li>page 4: set <span class="dl r">red</span> (level) so you feel the chords more than hear them.</li>
+</ol>
+
+<h3>6.6 optional: sidechain-style pumping</h3>
+<p>progressive house pads often "duck" on every kick. you can fake this with the pad's lfo (official 4.4).</p>
+<ol class="do">
+<li>on the chord track, go to page 3 (lfo).</li>
+<li>turn <span class="dl y">yellow</span> (destination) fully clockwise; volume is the last of its eight destinations. if, once the lfo is running, you hear pitch or panning wobble instead of volume, step yellow back a click at a time.</li>
+<li>turn <span class="dl b">blue</span> (rate) anticlockwise from its centre. left of centre are the tempo-synced speeds. go click by click until you get four dips per bar.</li>
+<li>turn <span class="dl g">green</span> (depth) away from its centre until the pumping is obvious, then back it off a little. at the centre the lfo does nothing.</li>
+<li>turn <span class="dl r">red</span> (shape) through its settings and keep the one that sounds like a smooth swell after each kick (a saw shape usually does).</li>
+</ol>
+<div class="tip">trust your ears here. if the dips fall between the kicks rather than on them, try turning green the other way from centre (which flips the lfo), or try another shape. if you can't get it to sit right, set green back to the centre (lfo off) and move on. it's a garnish, not essential.</div>
+<p>store a snapshot.</p>
+<label class="done-box"><input type="checkbox" data-done="ch6"> chords in place</label>
+</section>
+
+<!-- ===================== 7 ===================== -->
+<section class="ch" id="ch7" data-t="space: reverb and delay" data-l="2">
+<div class="chh"><h2>7. space: reverb and delay</h2><a class="back" href="#menu">return to menu</a></div>
+<div class="lvl"></div>
+<p class="goal">a reverb on fx1 and a delay on fx2, with each track sending the right amount to each.</p>
+
+<h3>7.1 how the effects work</h3>
+<p>the OP–Z has two shared effects, fx1 (track 9) and fx2 (track 10). each audio track decides how much it sends to them on page 4: <span class="dl g">green</span> for fx1, <span class="dl b">blue</span> for fx2.</p>
+
+<h3>7.2 put a reverb on fx1</h3>
+<ol class="do">
+<li>select the chord track. page 4: turn <span class="dl g">green</span> (fx1 send) to about halfway.</li>
+<li>select fx1: <span class="k">track</span> + <span class="k s">step 9</span>.</li>
+<li>hold <span class="k">track</span> and press a lit value key to load an effect. the current one blinks.</li>
+<li>to hear it, hold <span class="k">shift</span> and play some keys. on an fx track this plays the chord track (the track you had selected before) through the effect (official 11.6).</li>
+<li>repeat 3–4 with each lit value key until you find a reverb: a long, smooth tail ("reverb" or "rymd" in the engine list).</li>
+<li>page 1 on fx1: <span class="dl g">green</span> and <span class="dl b">blue</span> set the reverb's main controls (for "reverb": decay and tone). make it long and soft.</li>
+</ol>
+
+<h3>7.3 put a delay on fx2</h3>
+<ol class="do">
+<li>select the clap track and set page 4 <span class="dl b">blue</span> (fx2 send) to about a quarter.</li>
+<li>select fx2 (<span class="k">track</span> + <span class="k s">step 10</span>). load effects as above and audition with <span class="k">shift</span> + keys until you find the delay (repeating echoes).</li>
+<li>page 1: set <span class="dl g">green</span> and <span class="dl b">blue</span> for a few, fairly quiet echoes.</li>
+</ol>
+
+<h3>7.4 set the sends</h3>
+<p>go to page 4 on each track and set fx1 (<span class="dl g">green</span>) and fx2 (<span class="dl b">blue</span>):</p>
+<div class="bars" id="sendBars"></div>
+<div class="tip">keep the kick and bass dry. reverb on low sounds turns the whole mix to mud.</div>
+<p>store a snapshot.</p>
+<label class="done-box"><input type="checkbox" data-done="ch7"> reverb and delay set</label>
+</section>
+
+<style>
+.bars{display:grid;gap:6px;margin:10px 0 14px;max-width:640px}
+.bars .br{display:grid;grid-template-columns:5.5em minmax(0,1fr) minmax(0,1fr);gap:10px;align-items:center;font-size:14px}
+.bars .bt{height:12px;border-radius:2px;background:var(--line);position:relative;overflow:hidden}
+.bars .bt i{position:absolute;inset:0 auto 0 0;border-radius:2px}
+.bars .hd{font-size:12px;color:var(--soft)}
+</style>
+
+<!-- ===================== 8 ===================== -->
+<section class="ch" id="ch8" data-t="arp and lead" data-l="2">
+<div class="chh"><h2>8. arp and lead</h2><a class="back" href="#menu">return to menu</a></div>
+<div class="lvl"></div>
+<p class="goal">a rippling arpeggio from the same chords, and a simple lead melody recorded live.</p>
+
+<h3>8.1 the arp</h3>
+<p>notes placed on the same step of the arp track are played as an arpeggio (official 12).</p>
+<ol class="do">
+<li>select the arp track: <span class="k">track</span> + <span class="k s">step 7</span>. choose a short, plucky engine and preset.</li>
+<li>make it 2 bars: <span class="k">track</span> + <span class="k">shift</span> + <span class="k v">2</span>.</li>
+<li>place the same chords as in chapter 6: A minor (<span class="k w">W3</span> <span class="k w">W5</span> <span class="k w">W7</span>) on <span class="k s">step 1</span>, F (<span class="k w">W3</span> <span class="k w">W5</span> <span class="k w">W8</span>) on <span class="k s">step 9</span>.</li>
+<li>lengthen them: hold <span class="k s">step 1</span> + press <span class="k s">step 8</span>; hold <span class="k s">step 9</span> + press <span class="k s">step 16</span>.</li>
+<li>press <span class="k">play</span>. page 3 holds the arp controls: <span class="dl g">green</span> speed, <span class="dl b">blue</span> pattern (up, down, up/down…), <span class="dl y">yellow</span> rhythm style, <span class="dl r">red</span> octave range.</li>
+<li>set a speed that ripples nicely against the hats. don't turn green fully anticlockwise: that switches the arpeggiator off.</li>
+<li>page 4: send some fx2 (delay) with <span class="dl b">blue</span>, and pan it a little with <span class="dl y">yellow</span>.</li>
+</ol>
+
+<h3>8.2 the lead: get ready to record</h3>
+<ol class="do">
+<li>select the lead track: <span class="k">track</span> + <span class="k s">step 6</span>. choose a clear, bright engine and preset.</li>
+<li>make it 2 bars: <span class="k">track</span> + <span class="k">shift</span> + <span class="k v">2</span>.</li>
+<li>set quantise to 100% so your timing snaps to the grid: hold <span class="k">track</span> and turn <span class="dl y">yellow</span> fully clockwise.</li>
+<li>practise: with the pattern playing, play along on the white keys. keep it simple: a few long notes. landing on <span class="k w">W3</span> (A), <span class="k w">W5</span> (C) or <span class="k w">W7</span> (E) on the first beat of a bar always sounds right.</li>
+</ol>
+
+<h3>8.3 record it</h3>
+<ol class="do">
+<li>press <span class="k">play</span>.</li>
+<li>hold <span class="k">rec</span> and press <span class="k">play</span>. this locks recording on, so you don't need to keep holding rec.</li>
+<li>play your melody. it loops every 2 bars; notes are added each time round.</li>
+<li>press <span class="k">stop</span> to end recording.</li>
+</ol>
+<p>fix it: press a lit step to delete a wrong note, or hold a lit step and press the right key. to start again, clear the track: hold <span class="k">track</span> + <span class="k">stop</span> until all step lights are lit.</p>
+<p>store a snapshot.</p>
+<label class="done-box"><input type="checkbox" data-done="ch8"> arp and lead recorded</label>
+</section>
+
+<!-- ===================== 9 ===================== -->
+<section class="ch" id="ch9" data-t="mix the master pattern" data-l="2">
+<div class="chh"><h2>9. mix the master pattern</h2><a class="back" href="#menu">return to menu</a></div>
+<div class="lvl"></div>
+<p class="goal">pattern 1 is now your full drop. balance it properly before anything gets copied.</p>
+
+<h3>9.1 level from the bottom up</h3>
+<p>start with every page 4 <span class="dl r">red</span> level fairly low, then bring tracks up in this order, playing the loop throughout:</p>
+<ol class="do">
+<li>kick: the loudest thing in the mix.</li>
+<li>bass: just under the kick; they should take turns, not fight.</li>
+<li>clap, then hats and percussion.</li>
+<li>chords, then arp, then lead. the lead can be the second loudest sound, but the kick still wins.</li>
+</ol>
+
+<h3>9.2 pan for width</h3>
+<p>page 4 <span class="dl y">yellow</span>. keep kick, clap, bass and lead in the centre. move closed hats slightly one way and the sample-track percussion slightly the other. the arp can sit a little off centre too.</p>
+
+<h3>9.3 solo by muting</h3>
+<p>hold <span class="k">mixer</span> and press top-row buttons to mute or unmute tracks (lit = playing). use it to check one part at a time.</p>
+<div class="warn"><b>unmute everything when you're done.</b> mutes are stored in mute groups that are shared by patterns, so a forgotten mute will follow you into your copies (official 8.4).</div>
+
+<h3>9.4 the mixer groups</h3>
+<p>hold <span class="k">mixer</span> and turn: <span class="dl g">green</span> drums (tracks 1–4), <span class="dl b">blue</span> synths (tracks 5–8). use these for broad moves, e.g. "all the synths a touch down".</p>
+
+<h3>9.5 cleaning up</h3>
+<ol class="do">
+<li>if the low end is boomy, lower the chord or arp filter (page 1 <span class="dl y">yellow</span>) so it isn't adding bass.</li>
+<li>if the mix sounds harsh, the hats or lead are probably too loud or too bright.</li>
+<li>listen quietly. a good mix still sounds balanced at low volume.</li>
+<li>check on the built-in speaker too: if you can hear the bass line's movement on that tiny speaker, it's present enough.</li>
+</ol>
+<p>store a snapshot.</p>
+<label class="done-box"><input type="checkbox" data-done="ch9"> master pattern mixed</label>
+</section>
+
+<!-- ===================== 10 ===================== -->
+<section class="ch" id="ch10" data-t="master the master pattern" data-l="2">
+<div class="chh"><h2>10. master the master pattern</h2><a class="back" href="#menu">return to menu</a></div>
+<div class="lvl"></div>
+<p class="goal">glue and loudness for the whole mix, using the master track and the mixer's compressor.</p>
+
+<h3>10.1 the master track</h3>
+<p>select the master track (<span class="k">track</span> + <span class="k s">step 12</span>). its page 1 controls the whole mix (official 14.2):</p>
+<ol class="do">
+<li><span class="dl g">green</span> chorus: a tiny amount adds stereo width. too much and the bass smears, so keep it subtle.</li>
+<li><span class="dl b">blue</span> drive: a little gentle saturation makes things louder and warmer. back off at the first sign of crunch.</li>
+<li><span class="dl y">yellow</span> filter and <span class="dl r">red</span> resonance: leave the filter in its neutral middle position. you'll use it for the build-up in chapter 13.</li>
+</ol>
+<div class="warn"><b>don't play the keyboard on the master track.</b> on this track, the keys transpose the whole song (official 14.3). if you do it by accident, go back to your last snapshot with <span class="k">project</span> + <span class="k">–</span>.</div>
+
+<h3>10.2 compression and output level</h3>
+<ol class="do">
+<li>hold <span class="k">mixer</span> and turn <span class="dl y">yellow</span> (punch, the master compressor). raise it until the mix sounds tighter and the kick hits harder. if the kick starts to sound smaller, you've gone too far.</li>
+<li>hold <span class="k">mixer</span> and turn <span class="dl r">red</span> (master level). set it as loud as it goes <b>without</b> distorting on your loudest moment.</li>
+</ol>
+<div class="tip">this is gentle mastering. the OP–Z doesn't have a precise limiter or meters, so aim for "full and clean", not "as loud as a club record". if you want it louder, do that on a computer after recording (chapter 16).</div>
+<p>store a snapshot. your master pattern is finished.</p>
+<label class="done-box"><input type="checkbox" data-done="ch10"> master pattern mastered</label>
+</section>
+
+<!-- ===================== 11 ===================== -->
+<section class="ch" id="ch11" data-t="second pattern: C to G" data-l="2">
+<div class="chh"><h2>11. second pattern: C to G</h2><a class="back" href="#menu">return to menu</a></div>
+<div class="lvl"></div>
+<p class="goal">a copy of the master pattern with new chords, so the drop runs A minor, F, C, G over eight bars.</p>
+
+<h3>11.1 copy pattern 1 to pattern 2</h3>
+<ol class="do">
+<li>make sure pattern 1 is selected (<span class="k">project</span> + <span class="k s">step 1</span>).</li>
+<li>hold <span class="k">project</span>, press <span class="k">shift</span> <b>once</b>, and keep holding project.</li>
+<li>press <span class="k s">step 2</span>. pattern 1 is pasted into pattern 2. let go.</li>
+<li>select pattern 2: <span class="k">project</span> + <span class="k s">step 2</span>.</li>
+</ol>
+
+<h3>11.2 new bass notes</h3>
+<ol class="do">
+<li>select the bass track and clear it: hold <span class="k">track</span> + <span class="k">stop</span> until all step lights are lit. the sound and 2-bar length stay; only the notes go.</li>
+<li>press <span class="k w">W5</span> (C), then <span class="k s">step 2</span>, <span class="k s">4</span>, <span class="k s">6</span>, <span class="k s">8</span>.</li>
+<li>press <span class="k w">W2</span> (G), then <span class="k s">step 10</span>, <span class="k s">12</span>, <span class="k s">14</span>, <span class="k s">16</span>.</li>
+<li>if you used the rolling bass (5.6), add the multiply components again.</li>
+</ol>
+
+<h3>11.3 new chords (chord track and arp track)</h3>
+<div class="cols">
+<div class="kb" data-on="W5,W7,W9" data-cap="C major: W5 + W7 + W9 (C, E, G)"></div>
+<div class="kb" data-on="W4,W6,W9" data-cap="G major: W4 + W6 + W9 (B, D, G)"></div>
+</div>
+<ol class="do">
+<li>on the chord track, clear the track, place C on <span class="k s">step 1</span> and G on <span class="k s">step 9</span>, and lengthen them (1 → 8, 9 → 16), exactly as in 6.3–6.4.</li>
+<li>do the same on the arp track.</li>
+</ol>
+
+<h3>11.4 the lead</h3>
+<p>play pattern 2. the lead copied from pattern 1 may clash with the new chords. if a note sounds wrong, hold its step and press a better key, or clear the track and record a new 2-bar phrase that answers the first.</p>
+
+<h3>11.5 hear the 8-bar phrase</h3>
+<ol class="do">
+<li>hold <span class="k">project</span> and press <span class="k">play</span> (chain mode). keep holding project and press <span class="k s">step 1</span> then <span class="k s">step 2</span>. let go.</li>
+<li>press <span class="k">play</span>. you'll hear Am–F–Am–F, then C–G–C–G, looping.</li>
+</ol>
+<p>store a snapshot.</p>
+<label class="done-box"><input type="checkbox" data-done="ch11"> two drop patterns ready</label>
+</section>
+
+<!-- ===================== 12 ===================== -->
+<section class="ch" id="ch12" data-t="build the arrangement" data-l="1">
+<div class="chh"><h2>12. build the arrangement patterns</h2><a class="back" href="#menu">return to menu</a></div>
+<div class="lvl"></div>
+<p class="goal">nine more patterns, made by copying the two drop patterns and taking parts away.</p>
+
+<h3>12.1 make the copies in two moves</h3>
+<ol class="do">
+<li>select pattern 1. hold <span class="k">project</span>, press <span class="k">shift</span> once, and while still holding project press <span class="k s">step 3</span>, <span class="k s">4</span>, <span class="k s">5</span>, <span class="k s">7</span>, <span class="k s">9</span>.</li>
+<li>select pattern 2. hold <span class="k">project</span>, press <span class="k">shift</span> once, and press <span class="k s">step 6</span>, <span class="k s">8</span>, <span class="k s">10</span>, <span class="k s">11</span>.</li>
+</ol>
+
+<h3>12.2 strip each pattern</h3>
+<p>for each row: select the pattern, then select and clear each listed track (<span class="k">track</span> + <span class="k">stop</span> until all lights are lit).</p>
+<style>
+.ptab{width:100%;border-collapse:collapse;font-size:14.5px;margin:8px 0 14px}
+.ptab th,.ptab td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+.ptab th{font-weight:400;color:var(--soft);font-size:12.5px}
+.ptab td:first-child{white-space:nowrap}
+.ptab .sw{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:baseline}
+</style>
+<div class="scroll"><table class="ptab stack" id="ptab"><thead><tr><th>pattern</th><th>role</th><th>copied from</th><th>clear these tracks</th><th>what's left</th></tr></thead><tbody></tbody></table></div>
+
+<h3>12.3 per-pattern touches</h3>
+<p>sound settings are stored per pattern, so changes here stay in that pattern only.</p>
+<ol class="do">
+<li><b>pattern 4:</b> on the bass, lower the page 1 filter (<span class="dl y">yellow</span>) so the bass arrives muffled in the intro.</li>
+<li><b>patterns 9 and 10:</b> on the chord track, open the filter (<span class="dl y">yellow</span> up) and raise its fx1 send (page 4 <span class="dl g">green</span>). the breakdown should feel big and open.</li>
+</ol>
+<div class="check"><b>check:</b> play each pattern on its own (<span class="k">project</span> + its step). pattern 3 should be drums only, pattern 9 should have no kick.</div>
+<p>store a snapshot.</p>
+<label class="done-box"><input type="checkbox" data-done="ch12"> 11 patterns ready</label>
+</section>
+
+<!-- ===================== 13 ===================== -->
+<section class="ch" id="ch13" data-t="breakdown and build-up" data-l="1">
+<div class="chh"><h2>13. breakdown and build-up</h2><a class="back" href="#menu">return to menu</a></div>
+<div class="lvl"></div>
+<p class="goal">pattern 11 becomes the 4-bar build-up into the drop: an accelerating clap roll, a filter sweep and a fill.</p>
+
+<h3>13.1 the clap roll</h3>
+<ol class="do">
+<li>select pattern 11, then the snare track. clear it.</li>
+<li>make it 4 bars: <span class="k">track</span> + <span class="k">shift</span> + <span class="k v">4</span>. each step is now one beat.</li>
+<li>play your clap key, then press all 16 steps.</li>
+<li>add multiply (W3) in three groups. for each group: hold <span class="k">shift</span>, press the steps, press <span class="k w">W3</span>, press the value key, let go.
+ group 1: steps 9–12, value <span class="k v">2</span> (×2);
+ group 2: steps 13–14, value <span class="k v">4</span> (×4);
+ group 3: steps 15–16, value <span class="k v">8</span> (×8).</li>
+<li>optional: make the start quieter. hold <span class="k">shift</span>, press steps 1–8, press <span class="k w">W4</span> (velocity), press <span class="k v">2</span> (three levels quieter), let go.</li>
+</ol>
+<div class="grid" data-on="1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16" data-tx="9:×2,10:×2,11:×2,12:×2,13:×4,14:×4,15:×8,16:×8" data-bars="4" data-cap="clap at ×4 in pattern 11: one hit per beat, doubling then quadrupling then eight-fold"></div>
+
+<h3>13.2 the filter sweep</h3>
+<p>the master track is already 4 bars long (chapter 1), so a recorded dial move spans the whole build-up.</p>
+<ol class="do">
+<li>select the master track. before recording, practise: turn <span class="dl y">yellow</span> away from the centre one way, then the other. one direction removes bass (high-pass), the other removes treble (low-pass). you want the one that drains the bass. put it back to the centre.</li>
+<li>press <span class="k">play</span>. wait for the moving light to reach <span class="k s">step 1</span>.</li>
+<li>hold <span class="k">rec</span> and slowly turn <span class="dl y">yellow</span> in the bass-draining direction across all four bars. let go of rec just before the loop restarts.</li>
+<li>listen. to retry, clear the recorded moves on this track: hold <span class="k">rec</span> + <span class="k">stop</span> until all step lights are lit.</li>
+</ol>
+
+<h3>13.3 a fill on the last bar</h3>
+<ol class="do">
+<li>select the perform track (<span class="k">track</span> + <span class="k s">step 13</span>) and make it 4 bars: <span class="k">track</span> + <span class="k">shift</span> + <span class="k v">4</span>.</li>
+<li>press play. when the moving light reaches <span class="k s">step 13</span> (the last bar), hold <span class="k">rec</span> and hold <span class="k w">W5</span> (ramp up / fill 1) until the end of the bar. on the perform track the punch-in effects hit every track at once (official 16).</li>
+<li>try the other white keys too (official 16.4 has the chart). press a lit step to remove a recorded effect.</li>
+</ol>
+
+<h3>13.4 the breakdown</h3>
+<p>patterns 9 and 10 already work as a breakdown. for a last bit of drama, try recording a slow filter opening on the chord track in pattern 9, the same way as 13.2 (it's 2 bars long, so the move repeats twice).</p>
+<p>store a snapshot.</p>
+<label class="done-box"><input type="checkbox" data-done="ch13"> build-up built</label>
+</section>
+
+<!-- ===================== 14 ===================== -->
+<section class="ch" id="ch14" data-t="chain the song" data-l="1">
+<div class="chh"><h2>14. chain the song</h2><a class="back" href="#menu">return to menu</a></div>
+<div class="lvl"></div>
+<p class="goal">all 28 links of the song in one pattern chain.</p>
+<ol class="do">
+<li>hold <span class="k">project</span>, press <span class="k">play</span>, and keep holding project.</li>
+<li>press these top-row steps in order (a chain can hold up to 32):</li>
+</ol>
+<div class="chain" id="chainList"></div>
+<ol class="do" start="3">
+<li>let go of project and press <span class="k">play</span>. listen to the whole thing.</li>
+<li>keep it: hold <span class="k">project</span> and press <span class="k w">W1</span> to save the chain to the first white key (official 7.4).</li>
+</ol>
+<style>
+.chain{display:flex;flex-wrap:wrap;gap:4px;margin:8px 0 14px}
+.chain span{display:inline-grid;place-items:center;min-width:34px;height:34px;border-radius:50%;color:#fff;font-size:13px;font-weight:400}
+.chain i{font-style:normal;font-size:11px;color:var(--soft);align-self:center;margin:0 4px}
+</style>
+<div class="tip">if you make a mistake while entering, let go, and start again from step 1. to see where you are while the song plays, hold <span class="k">project</span>: the top-row lights show the patterns.</div>
+<p>store a snapshot.</p>
+<label class="done-box"><input type="checkbox" data-done="ch14"> song chained</label>
+</section>
+
+<!-- ===================== 15 ===================== -->
+<section class="ch" id="ch15" data-t="final listen and touch-ups" data-l="1">
+<div class="chh"><h2>15. final listen and touch-ups</h2><a class="back" href="#menu">return to menu</a></div>
+<div class="lvl"></div>
+<p class="goal">the mix is done; this is about transitions and surprises.</p>
+<ol class="do">
+<li>play the chain start to finish twice, once loud and once quiet. note any moment that jumps out.</li>
+<li>a section too loud or quiet: fix that pattern's track levels. it's stored per pattern, so check the neighbours still match.</li>
+<li>the drop needs more impact: in pattern 11, re-record a steeper filter sweep, or clear the hats there too so the drop's return feels bigger.</li>
+<li>a section feels long: remove one of its links in the chain, or swap a repeat for its sibling pattern.</li>
+<li>something is accidentally muted: hold <span class="k">mixer</span> and check which top-row lights are off.</li>
+</ol>
+<p>store a snapshot.</p>
+<label class="done-box"><input type="checkbox" data-done="ch15"> happy with it</label>
+</section>
+
+<!-- ===================== 16 ===================== -->
+<section class="ch" id="ch16" data-t="record your track" data-l="1">
+<div class="chh"><h2>16. record your track</h2><a class="back" href="#menu">return to menu</a></div>
+<div class="lvl"></div>
+<p class="goal">a stereo recording of the whole song.</p>
+<p>the OP–Z's built-in bounce (official 7.10) only records 10 seconds, so record the audio output instead.</p>
+<ol class="do">
+<li>connect the OP–Z's 3.5 mm audio jack to the line input of an audio interface or a recorder, using a plain stereo cable (not a headset with a microphone).</li>
+<li>set the OP–Z volume knob to about three-quarters and adjust the input gain on the recorder so the loudest part peaks around −6 dB.</li>
+<li>start recording, then press <span class="k">play</span> on the OP–Z.</li>
+<li>after the last pattern (pattern 3), let the reverb tail ring out, then press <span class="k">stop</span> and stop recording.</li>
+<li>optional live trick while recording: on the tape track (<span class="k">track</span> + <span class="k s">step 11</span>), pressing the pitch bend gives a tape-stop effect. use it at the very end.</li>
+<li>on a computer: trim the silence, fade the end, and if you want it louder, use a limiter there.</li>
+</ol>
+<div class="tip">back up your project: connect the OP–Z to a computer and use content mode (official 22). then you can always get back to this song.</div>
+<label class="done-box"><input type="checkbox" data-done="ch16"> track recorded</label>
+</section>
+
+<!-- ===================== 17 ===================== -->
+<section class="ch" id="ch17" data-t="where next" data-l="1">
+<div class="chh"><h2>17. where next</h2><a class="back" href="#menu">return to menu</a></div>
+<div class="lvl"></div>
+<p class="goal">you're past the instructions. some ideas for song two:</p>
+<ol class="do">
+<li>use the master track's chord progressions (official 14.4) instead of rewriting bass and chords per pattern.</li>
+<li>parameter locks: hold a step and turn a dial to give just that step its own setting (official 3.4).</li>
+<li>the spark components (W12–W14) make parts change over time without new patterns (official 6.2).</li>
+<li>sample your own sounds into the drum tracks (official 17).</li>
+<li>try the performance track live: hold <span class="k">track</span> + <span class="k s">step 13</span> and jam on the white keys while the chain plays.</li>
+</ol>
+<p class="back"><a href="#menu">return to menu</a></p>
+</section>
+
+</main>
+
+<style>
+footer{margin-top:60px;border-top:1px solid var(--line);padding:18px 0 40px;font-size:13px;color:var(--soft)}
+</style>
+<footer class="wrap">
+<p>unofficial guide. OP–Z is a product of teenage engineering; refer to the official user guide for anything not covered here. written for OP–Z os v.1.2.45.</p>
+</footer>
+
+<script>
+{
+const C={drums:'#7a7d82',intro:'#2f8fe0',groove:'#2fb46e',arp:'#34a3a1',bd:'#8a6fd1',build:'#f2b51b',drop:'#e2483d'};
+const P={1:['drop A (Am–F)','drop'],2:['drop B (C–G)','drop'],3:['intro / outro 1','drums'],4:['intro / outro 2','intro'],5:['groove A','groove'],6:['groove B','groove'],7:['groove A + arp','arp'],8:['groove B + arp','arp'],9:['breakdown A','bd'],10:['breakdown B','bd'],11:['build-up','build']};
+const chain=[3,3,4,4,5,6,5,6,7,8,7,8,9,10,9,11,1,2,1,2,1,2,7,8,4,4,3,3];
+const col=n=>C[P[n][1]];
+const $=s=>document.querySelector(s);
+
+/* hero */
+$('#heroSteps').innerHTML=Array.from({length:16},(_,i)=>{const n=i+1;return `<span class="${P[n]?'on':''}" style="${P[n]?'background:'+col(n):''}">${n}</span>`}).join('');
+const groups=[];chain.forEach(n=>{const l=groups[groups.length-1];if(l&&P[l.n][1]===P[n][1]&&(P[n][1]!=='drop'||l.n<=2))l.c++,l.ns.add(n);else groups.push({n,c:1,ns:new Set([n])})});
+const label={drums:'intro',intro:'intro',groove:'groove',arp:'groove + arp',bd:'breakdown',build:'build',drop:'drop'};
+$('#heroFlow').innerHTML=groups.map((g,i)=>`<div style="background:${col(g.n)};flex-grow:${g.c}">${i>groups.length-3?'outro':label[P[g.n][1]]}<small>${g.c*4} bars</small></div>`).join('');
+
+/* chain list */
+$('#chainList').innerHTML=chain.map((n,i)=>`<span style="background:${col(n)}" title="${P[n][0]}">${n}</span>`+((i+1)%4===0&&i<chain.length-1?'<i>·</i>':'')).join('');
+
+/* pattern table */
+const rows=[
+[1,'drop A','—','—','everything: Am–F'],
+[2,'drop B','pattern 1','(rewritten in chapter 11)','everything: C–G'],
+[3,'intro / outro 1','pattern 1','snare, bass, lead, arp, chord','kick, hats, percussion'],
+[4,'intro / outro 2','pattern 1','lead, arp, chord','full drums + bass'],
+[5,'groove A','pattern 1','lead, arp','drums, bass, chords'],
+[6,'groove B','pattern 2','lead, arp','drums, bass, chords'],
+[7,'groove A + arp','pattern 1','lead','drums, bass, chords, arp'],
+[8,'groove B + arp','pattern 2','lead','drums, bass, chords, arp'],
+[9,'breakdown A','pattern 1','kick, snare, sample, bass','hats, chords, arp, lead'],
+[10,'breakdown B','pattern 2','kick, snare, sample, bass','hats, chords, arp, lead'],
+[11,'build-up','pattern 2','kick, bass','see chapter 13']];
+$('#ptab tbody').innerHTML=rows.map(r=>`<tr><td><span class="sw" style="background:${col(r[0])}"></span>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td><td>${r[4]}</td></tr>`).join('');
+
+/* sends */
+const sends=[['kick',0,0],['clap',15,25],['hats',10,0],['perc',20,10],['bass',0,0],['lead',25,30],['arp',20,45],['chords',50,0]];
+$('#sendBars').innerHTML='<div class="br hd"><span></span><span>fx1 reverb (green)</span><span>fx2 delay (blue)</span></div>'+sends.map(s=>`<div class="br"><span>${s[0]}</span><span class="bt"><i style="width:${s[1]}%;background:var(--green)"></i></span><span class="bt"><i style="width:${s[2]}%;background:var(--blue)"></i></span></div>`).join('')+'<div class="br hd"><span></span><span>bar = rough dial position, from off to fully up</span><span></span></div>';
+
+/* step grids */
+document.querySelectorAll('.grid').forEach(g=>{
+ const on=(g.dataset.on||'').split(',').filter(Boolean).map(Number);
+ const mk=(g.dataset.mk||'').split(',').filter(Boolean).map(Number);
+ const ln=(g.dataset.ln||'').split(',').filter(Boolean).map(Number);
+ const nm=(g.dataset.names||'').split(',').filter(Boolean);
+ const tx=Object.fromEntries((g.dataset.tx||'').split(',').filter(Boolean).map(p=>p.split(':')));
+ const bars=+g.dataset.bars||0;
+ let h='<div class="row">'+Array.from({length:16},(_,i)=>{const n=i+1;const cl=['c',n%4===1?'beat':'',on.includes(n)?'on':'',mk.includes(n)?'mk':'',ln.includes(n)?'ln':''].join(' ');return `<span class="${cl}">${tx[n]||n}</span>`}).join('')+'</div>';
+ if(nm.length)h+='<div class="row" style="margin-top:3px">'+nm.map(s=>`<span style="font-size:10px;text-align:center;color:var(--soft);overflow-wrap:anywhere;line-height:1.1">${s}</span>`).join('')+'</div>';
+ if(bars)h+=`<div class="bars" style="--n:${bars}">`+Array.from({length:bars},(_,i)=>`<span>bar ${i+1}</span>`).join('')+'</div>';
+ if(g.dataset.cap)h+=`<div class="lab"><span>${g.dataset.cap}</span></div>`;
+ g.innerHTML=h;
+});
+
+/* keyboards: F G A B C D E ×2. value keys over F#,G#,A#,C#,D# */
+const wn=['F','G','A','B','C','D','E','F','G','A','B','C','D','E'];
+const bk=[[1,'F♯'],[2,'G♯'],[3,'A♯'],null,[4,'C♯'],[5,'D♯'],null,[6,'F♯'],[7,'G♯'],[8,'A♯'],null,[9,'C♯'],[0,'D♯'],null];
+document.querySelectorAll('.kb').forEach(k=>{
+ const on=(k.dataset.on||'').split(',').filter(Boolean);
+ let top='<div class="row"><span class="half"></span>'+bk.slice(0,13).map(b=>b?`<span class="key bk ${on.includes('V'+b[0])?'on':''}">${b[0]}<br>${b[1]}</span>`:'<span class="gap"></span>').join('')+'<span class="half"></span></div>';
+ let bot='<div class="row">'+wn.map((n,i)=>`<span class="key wk ${on.includes('W'+(i+1))?'on':''}">W${i+1}<br>${n}</span>`).join('')+'</div>';
+ k.innerHTML=top+bot+(k.dataset.cap?`<div class="cap2">${k.dataset.cap}</div>`:'');
+});
+
+/* chapters: level bars, menu, ticks */
+const chs=[...document.querySelectorAll('section.ch')];
+const lvName={3:'guidance: every press spelled out',2:'guidance: medium',1:'guidance: light'};
+let ticks={};try{ticks=JSON.parse(localStorage.getItem('opz-song-ticks')||'{}')}catch(e){}
+chs.forEach(s=>{const l=+s.dataset.l;s.querySelector('.lvl').innerHTML=[1,2,3].map(i=>`<i class="${i<=l?'f':''}"></i>`).join('')+`<span>${lvName[l]}</span>`});
+const drawToc=()=>{$('#toc').innerHTML=chs.map((s,i)=>`<a href="#${s.id}" class="${ticks[s.id]?'done':''}"><b>${i}</b>${s.dataset.t}<i>${'●'.repeat(+s.dataset.l)}</i></a>`).join('')};
+drawToc();
+document.querySelectorAll('[data-done]').forEach(cb=>{cb.checked=!!ticks[cb.dataset.done];cb.addEventListener('change',()=>{ticks[cb.dataset.done]=cb.checked;try{localStorage.setItem('opz-song-ticks',JSON.stringify(ticks))}catch(e){}drawToc()})});
+}
+</script>
+</body>
+</html>
