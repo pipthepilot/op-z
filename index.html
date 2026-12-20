@@ -113,6 +113,33 @@ p{margin:0 0 10px}
 .done-box{display:flex;gap:10px;align-items:center;margin-top:22px;font-size:15px}
 .done-box input{width:22px;height:22px;accent-color:var(--red)}
 .back{font-size:13px}
+.k svg{width:1.15em;height:1.15em;vertical-align:-.22em;margin-right:4px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.k svg .f{fill:currentColor;stroke:none}
+.k svg text{fill:currentColor;stroke:none;font:600 15px "Inter Tight",Helvetica,Arial,sans-serif}
+.k.ic{padding-left:6px}
+.k.s small{font-size:11px;opacity:.7;margin-left:2px}
+ul.pos{margin:0 0 10px;padding-left:1.2em}
+ul.pos li{margin-bottom:6px}
+.devmap{background:#55595e;color:#e9e9e9;border-radius:6px;padding:12px 12px 14px;margin:12px 0 16px;max-width:860px}
+.devmap .tb{display:flex;justify-content:space-between;align-items:flex-end;gap:10px;margin-bottom:10px;flex-wrap:wrap}
+.devmap .idx{display:flex;gap:6px;align-items:center;font-size:11px;color:#bfc2c6}
+.devmap .idx span{display:inline-grid;place-items:center;width:34px;height:22px;border-top:3px solid #9ea2a7;color:#fff}
+.devmap .idx svg,.devmap .b svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.devmap svg .f{fill:currentColor;stroke:none}
+.devmap svg text{fill:currentColor;stroke:none;font:600 15px "Inter Tight",Helvetica,Arial,sans-serif}
+.devmap .dials{display:flex;gap:8px}
+.devmap .dials i{width:30px;height:30px;border-radius:50%;border:5px solid var(--c);background:#3e4246}
+.devmap{overflow-x:auto}
+.devmap .rows,.devmap .tb{min-width:600px}
+.devmap .rows{display:grid;grid-template-columns:repeat(34,minmax(0,1fr));gap:3px 2px}
+.devmap .b{grid-column:span 2;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:clamp(6.5px,1.05vw,10px);line-height:1.05;text-align:center}
+.devmap .b u{text-decoration:none;display:grid;place-items:center;width:100%;max-width:34px;aspect-ratio:1;border-radius:50%;border:1.5px solid #c9ccd0;color:#fff;font-size:clamp(8px,1.3vw,12px)}
+.devmap .b.ctl u{background:#3e4246}
+.devmap .b.wk u{background:#e9e9e9;color:#3b3e42;border-color:#e9e9e9}
+.devmap .b.bk u{background:#2c2f33;border-color:#8b8f94}
+.devmap .b em{font-style:normal;color:#c3c6ca}
+.devmap .half{grid-column:span 1}.devmap .gap{grid-column:span 2}
+.devmap .cap3{font-size:12px;color:#c3c6ca;margin-top:8px}
 </style>
 
 <style>
@@ -146,32 +173,55 @@ p{margin:0 0 10px}
 <div class="lvl"></div>
 <p class="goal">read this once. it explains how the instructions are written, so every later step is unambiguous.</p>
 
-<h3>0.1 how button presses are written</h3>
+<h3>0.1 find the buttons</h3>
+<p>the buttons on the OP–Z carry symbols, not names. this guide always shows the symbol with the name next to it, so you can match it straight to the unit. keep the map below handy until the symbols are second nature.</p>
+<div class="devmap" id="devmap"></div>
 <div class="cols">
 <div>
-<p><span class="k">track</span> a named button: track, project, mixer, tempo, screen, shift, rec, play, stop, – and +.</p>
+<p><b>the left-hand block</b> (3 × 3 buttons, front left):</p>
+<ul class="pos">
+<li>top row: <span class="k">track</span>, then step 1 and step 2</li>
+<li>middle row: <span class="k">rec</span> <span class="k">play</span> <span class="k">stop</span></li>
+<li>bottom row: <span class="k">–</span> <span class="k">+</span> <span class="k">shift</span></li>
+</ul>
+</div>
+<div>
+<p><b>elsewhere:</b></p>
+<ul class="pos">
+<li>on the top edge (the side facing away from you), left to right: <span class="k">project</span> <span class="k">mixer</span> <span class="k">tempo</span> <span class="k">screen</span></li>
+<li>the yellow power and volume knob is on the left side</li>
+<li>the pitch bend is the strip on the front edge, under <span class="k">+</span> and <span class="k">shift</span></li>
+</ul>
+</div>
+</div>
+
+<h3>0.2 how button presses are written</h3>
+<div class="cols">
+<div>
+<p><span class="k">track</span> a button, shown with its printed symbol.</p>
 <p><span class="k">track</span> + <span class="k s">step 5</span> means: press and <b>hold</b> the first button, then press the second, then let go of both.</p>
 <p><span class="k">track</span> + <span class="k">shift</span> + <span class="k v">4</span> means: hold track, then also hold shift, then press value key 4, then let go of everything.</p>
 </div>
 <div>
-<p><span class="k s">step 5</span> one of the 16 buttons along the top row. counted 1–16 from the left. they are also the track buttons and the pattern buttons.</p>
-<p><span class="k w">W3</span> a white key: the bottom row of the keyboard, counted W1–W14 from the left.</p>
-<p><span class="k v">4</span> a value key: the black keys (upper row of the keyboard), which have the numbers 1–9 and 0 printed by them.</p>
-<p><span class="dl g">green</span> <span class="dl b">blue</span> <span class="dl y">yellow</span> <span class="dl r">red</span> the four colour dials.</p>
+<p><span class="k s">step 5</span> one of the 16 step buttons along the top row. <b>step 1 is the button just right of <span class="k">track</span></b>, step 16 is at the far right. they are also the track and pattern buttons; each has a small track symbol printed above it, and when you're selecting a track the guide shows that symbol and track name after the number (e.g. <span class="k s" data-sym>step 12</span> is the button with <b>M</b> above it).</p>
+<div class="warn"><b>step numbers are not the numbered keys.</b> the keys with 1–9 and 0 printed by them are the value keys in the middle row. step buttons are the top row, which has track symbols, not numbers. when the guide says "step 12", count 12 buttons to the right of <span class="k">track</span>.</div>
+<p><span class="k w">W3</span> a white key: the bottom row, to the right of <span class="k">shift</span>. <b>W1 is the first button right of shift</b>, W14 is at the far right.</p>
+<p><span class="k v">4</span> a value key: the black keys sitting between the white keys in the middle row, with the numbers 1–9 and 0 printed by them.</p>
+<p><span class="dl g">green</span> <span class="dl b">blue</span> <span class="dl y">yellow</span> <span class="dl r">red</span> the four colour dials, top right.</p>
 </div>
 </div>
 
-<h3>0.2 the keyboard map</h3>
+<h3>0.3 the keyboard map</h3>
 <p>the OP–Z keyboard runs from F to E, twice. this map is used for every note and chord in the guide.</p>
 <div class="kb" data-on="" data-cap="the musical keyboard at its normal octave. W = white key, numbers 1–0 = value keys."></div>
 <div class="tip"><b>good news for a beginner:</b> the song is in A minor, and A minor uses only the white keys. any white key you play will be "in key".</div>
 
-<h3>0.3 the track map</h3>
-<p>hold <span class="k">track</span> and press a top-row button to choose which track you are working on. the active track lights white while track is held.</p>
+<h3>0.4 the track map</h3>
+<p>hold <span class="k">track</span> and press a step button to choose which track you are working on. the active track lights white while track is held. some of the printed track symbols are letters: <b>B</b> is bass (step 5), <b>CH</b> is chord (step 8), <b>M</b> is master (step 12), and fx1 and fx2 (steps 9 and 10) show a boxed 1 and 2.</p>
 <div class="grid" data-on="" data-names="kick,snare,perc,sample,bass,lead,arp,chord,fx1,fx2,tape,master,perform,module,lights,motion"></div>
 <p>tracks 1–4 are drums, 5–8 are synths, 9–16 are control tracks. this song uses every track except module, lights and motion.</p>
 
-<h3>0.4 the four parameter pages</h3>
+<h3>0.5 the four parameter pages</h3>
 <p>each track has up to four pages of settings for the colour dials. tap <span class="k">shift</span> (press and let go quickly) to move to the next page; the dial lights change colour to show which page you are on. after you switch track, OP–Z always goes back to page 1. so "page 3" in this guide means: select the track, then tap shift twice.</p>
 <div class="cols">
 <ol class="do">
@@ -185,11 +235,11 @@ p{margin:0 0 10px}
 </div>
 <div class="tip"><b>don't hold shift by accident.</b> holding shift and pressing keys fires punch-in effects, and holding shift while turning a dial makes a temporary change that snaps back when you let go. for page changes, tap it.</div>
 
-<h3>0.5 how the song is built</h3>
+<h3>0.6 how the song is built</h3>
 <p>the whole song lives in one project. you build one complete 4-bar loop first, the <b>master pattern</b>, and get it sounding good, mixed and mastered. you then copy it into other patterns and take parts away to make the intro, breakdown and outro. finally you chain the patterns into a song and record it.</p>
 <div class="why"><b>why mix before arranging?</b> on the OP–Z, sound settings (levels, filters, effects) are kept separately in each pattern. if you mix after copying, you'd have to repeat every change in every pattern. mixing first means every copy inherits the finished sound.</div>
 
-<h3>0.6 before you start</h3>
+<h3>0.7 before you start</h3>
 <ol class="do">
 <li>charge the OP–Z with the usb-c cable. hold <span class="k">screen</span> to see the charge: the more of the 16 top-row lights that are lit, the fuller it is.</li>
 <li>plug in good headphones or speakers. the built-in speaker can't play bass.</li>
@@ -237,7 +287,7 @@ p{margin:0 0 10px}
 <h3>1.5 make the pattern 4 bars long</h3>
 <p>a pattern lasts as long as its longest track. by default every track is 16 steps: one bar. you'll stretch the <b>master</b> track (track 12) to 4 bars, so that every pattern in the song is 4 bars long, which is the natural phrase length in house music.</p>
 <ol class="do">
-<li>hold <span class="k">track</span> and press <span class="k s">step 12</span>. the master track is now selected.</li>
+<li>hold <span class="k">track</span> and press <span class="k s">step 12</span>: the top-row button with <b>M</b> printed above it, 12 buttons right of track. the master track is now selected.</li>
 <li>hold <span class="k">track</span>, also hold <span class="k">shift</span>, and press value key <span class="k v">4</span>. let go.</li>
 </ol>
 <p>value key 4 multiplies every step by 4, so the 16 steps of the master track now take four bars (official 5.4).</p>
@@ -863,6 +913,37 @@ const P={1:['drop A (Am–F)','drop'],2:['drop B (C–G)','drop'],3:['intro / ou
 const chain=[3,3,4,4,5,6,5,6,7,8,7,8,9,10,9,11,1,2,1,2,1,2,7,8,4,4,3,3];
 const col=n=>C[P[n][1]];
 const $=s=>document.querySelector(s);
+
+/* button symbols (simplified drawings of what is printed on the unit) */
+const I={
+ track:'<svg viewBox="0 0 24 24"><path d="M8 5h8M8 19h8M12 5v14"/></svg>',
+ rec:'<svg viewBox="0 0 24 24"><circle class="f" cx="12" cy="12" r="5"/></svg>',
+ play:'<svg viewBox="0 0 24 24"><path d="M9 6.5l8 5.5-8 5.5z"/></svg>',
+ stop:'<svg viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" rx="1"/></svg>',
+ '–':'<svg viewBox="0 0 24 24"><path d="M6 12h12"/></svg>',
+ '+':'<svg viewBox="0 0 24 24"><path d="M6 12h12M12 6v12"/></svg>',
+ shift:'<svg viewBox="0 0 24 24"><path d="M12 19V6M6.5 11.5L12 6l5.5 5.5"/></svg>',
+ project:'<svg viewBox="0 0 24 24"><text x="7" y="18">P</text></svg>',
+ mixer:'<svg viewBox="0 0 24 24"><path d="M6 14v4M10 7v11M14 7v11M18 14v4"/></svg>',
+ tempo:'<svg viewBox="0 0 24 24"><path d="M7 19l3.5-14h3L17 19z"/><path d="M12 15l6-8"/></svg>',
+ screen:'<svg viewBox="0 0 24 24"><rect x="4" y="8" width="16" height="9" rx="1"/></svg>'
+};
+/* step pills: add the printed track symbol / name so they can't be mistaken for value keys */
+const stepSym={5:'B',8:'CH',9:'[1]',10:'[2]',12:'M'};
+const stepName=['kick','snare','perc','sample','bass','lead','arp','chord','fx1','fx2','tape','master','perform','module','lights','motion'];
+document.querySelectorAll('.k.s').forEach(e=>{const m=e.textContent.trim().match(/^(?:step )?(\d+)$/);if(!m)return;const n=+m[1];if(n<1||n>16)return;const pv=e.previousElementSibling;if(!(pv&&pv.classList.contains('k')&&pv.textContent.trim()==='track')&&!e.hasAttribute('data-sym'))return;e.innerHTML=`step ${n} <small>${stepSym[n]?stepSym[n]+' · ':''}${stepName[n-1]}</small>`;e.title=`top row, ${n} buttons right of track`});
+document.querySelectorAll('.k:not(.w):not(.v):not(.s)').forEach(e=>{const n=e.textContent.trim();if(I[n]){e.innerHTML=I[n]+(n==='–'||n==='+'?'':n);e.classList.add('ic');e.title=n}});
+
+/* device map */
+const trk=['kick','snare','perc','sample','bass','lead','arp','chord','fx1','fx2','tape','master','perform','module','lights','motion'];
+const btn=(cls,inner,lab)=>`<div class="b ${cls}"><u>${inner}</u><em>${lab}</em></div>`;
+const bkd=[1,2,3,null,4,5,null,6,7,8,null,9,0];
+let dm='<div class="tb"><div class="idx">top edge: '+['project','mixer','tempo','screen'].map(n=>`<span title="${n}">${I[n]}</span>`).join('')+'</div><div class="dials">'+['g','b','y','r'].map(c=>`<i class="${c}"></i>`).join('')+'</div></div><div class="rows">';
+dm+=btn('ctl',I.track,'track')+trk.map((t,i)=>btn('',i+1,t)).join('');
+dm+=btn('ctl',I.rec,'rec')+btn('ctl',I.play,'play')+btn('ctl',I.stop,'stop')+'<span class="half"></span>'+bkd.map(v=>v===null?'<span class="gap"></span>':btn('bk',v,'value')).join('')+'<span class="half"></span>';
+dm+=btn('ctl',I['–'],'–')+btn('ctl',I['+'],'+')+btn('ctl',I.shift,'shift')+Array.from({length:14},(_,i)=>btn('wk','W'+(i+1),'')).join('');
+dm+='</div><div class="cap3">simplified map of the OP–Z face. top row: track, then steps 1–16 (each one also selects the track named under it). middle row: rec, play, stop, then the value keys 1–0. bottom row: –, +, shift, then white keys W1–W14.</div>';
+$('#devmap').innerHTML=dm;
 
 /* hero */
 $('#heroSteps').innerHTML=Array.from({length:16},(_,i)=>{const n=i+1;return `<span class="${P[n]?'on':''}" style="${P[n]?'background:'+col(n):''}">${n}</span>`}).join('');
